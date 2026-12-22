@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Dodi ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:grid; place-items:center;
+  background:radial-gradient(circle,#fff9fa,#ffd9e5 65%,#f8bbd2);
+  font-family:Arial,Tahoma,sans-serif;
+  overflow-x:hidden;
+}
+.card{
+  width:min(420px,96vw); text-align:center;
+  padding:22px 10px;
+}
+h1{
+  color:#bd2455; font-size:clamp(30px,8vw,44px);
+  margin:0; text-shadow:0 2px 0 white;
+}
+.stage{
+  position:relative; height:410px;
+  width:min(340px,100%); margin:auto;
+  perspective:900px;
+}
+.envelope{
+  position:absolute; bottom:24px; left:4%; width:92%;
+  aspect-ratio: 320 / 190;
+  filter:drop-shadow(0 13px 12px #9e3b5940);
+}
+.back,.front,.flap{
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.back{background:#f8e9ef;border-radius:8px}
+.flap{
+  z-index:3; transform-origin:top center;
+  transition:transform .85s ease;
+  backface-visibility:visible;
+}
+.front{z-index:4}
+.seal{
+  position:absolute; z-index:5; top:48%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:42px; line-height:1;
+  filter:drop-shadow(0 3px 3px #9b254e60);
+  transition:opacity .3s, transform .4s;
+}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{
+  opacity:0; transform:translate(-50%,-50%) scale(.4);
+}
+.bouquet{
+  position:absolute; bottom:105px; left:3%;
+  width:94%; z-index:2; opacity:0;
+  transform:translateY(120px) scale(.65);
+  transform-origin:bottom center;
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),
+             opacity .7s;
+}
+.open .bouquet{
+  opacity:1; transform:translateY(0) scale(1);
+  transition-delay:.3s;
+}
+.bloom{
+  transform:scale(0);
+  transform-box:fill-box; transform-origin:center;
+}
+.open .bloom{
+  animation:grow .85s var(--delay) both;
+}
+@keyframes grow{
+  0%{transform:scale(0) rotate(-30deg)}
+  70%{transform:scale(1.12) rotate(5deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+.fly{
+  position:absolute; pointer-events:none; z-index:6;
+  left:50%; bottom:100px; opacity:0;
+  font-size:var(--size);
+}
+.open .fly{
+  animation:fly 2.4s var(--delay) ease-out both;
+}
+@keyframes fly{
+  0%{opacity:0;transform:translate(0,0) scale(.3)}
+  15%{opacity:1}
+  65%{opacity:1}
+  100%{
+    opacity:0;
+    transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.2);
+  }
+}
+.message{
+  color:#b51d4b; opacity:0; transform:translateY(12px);
+  transition:opacity .8s,transform .8s;
+}
+.open .message{opacity:1;transform:translateY(0);transition-delay:1s}
+.message h2{font-size:36px;margin:5px 0 10px}
+.message p{font-size:23px;margin:0 0 20px}
+button{
+  border:0; border-radius:30px; padding:12px 27px;
+  background:#c92e60; color:white; font-size:17px;
+  cursor:pointer; box-shadow:0 5px 14px #c92e6040;
+}
+button:focus-visible{outline:3px solid #86203e;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-delay:0s!important;
+    transition-duration:.01ms!important;
+    transition-delay:0s!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="card" id="card">
+  <h1>♥
