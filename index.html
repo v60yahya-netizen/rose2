@@ -1,121 +1,338 @@
+انسخ الكود كامل واحفظه باسم `index.html` ❤️
+
+```html
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Dodi ❤️</title>
+<title>رسالة من فهد لحبيبته</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0; min-height:100vh; display:grid; place-items:center;
-  background:radial-gradient(circle,#fff9fa,#ffd9e5 65%,#f8bbd2);
-  font-family:Arial,Tahoma,sans-serif;
-  overflow-x:hidden;
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(ellipse at top,#fbdde5,#dba9bc 65%,#b7809a);
+  font-family:Tahoma,Arial,sans-serif;
+  color:#593746;
 }
-.card{
-  width:min(420px,96vw); text-align:center;
-  padding:22px 10px;
+.scene{
+  width:min(92%,520px);
+  padding:28px 0;
+  text-align:center;
 }
-h1{
-  color:#bd2455; font-size:clamp(30px,8vw,44px);
-  margin:0; text-shadow:0 2px 0 white;
-}
-.stage{
-  position:relative; height:410px;
-  width:min(340px,100%); margin:auto;
-  perspective:900px;
-}
+[hidden]{display:none!important}
+
+/* الظرف */
 .envelope{
-  position:absolute; bottom:24px; left:4%; width:92%;
-  aspect-ratio: 320 / 190;
-  filter:drop-shadow(0 13px 12px #9e3b5940);
+  position:relative;
+  display:block;
+  width:min(340px,90%);
+  height:220px;
+  margin:70px auto 25px;
+  border:0;
+  border-radius:6px;
+  background:#e9dce0;
+  box-shadow:0 18px 35px #69324745;
+  cursor:pointer;
+  perspective:900px;
+  isolation:isolate;
 }
-.back,.front,.flap{
-  position:absolute; inset:0; width:100%; height:100%;
-}
-.back{background:#f8e9ef;border-radius:8px}
 .flap{
-  z-index:3; transform-origin:top center;
-  transition:transform .85s ease;
-  backface-visibility:visible;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(155deg,#fff,#f2e8e9);
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transform-origin:top;
+  transition:transform .7s;
+  z-index:3;
 }
-.front{z-index:4}
+.front{
+  position:absolute;
+  inset:0;
+  border-radius:6px;
+  background:linear-gradient(145deg,#fff,#eee1e5);
+  clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);
+  z-index:2;
+}
 .seal{
-  position:absolute; z-index:5; top:48%; left:50%;
+  position:absolute;
+  top:47%;
+  left:50%;
   transform:translate(-50%,-50%);
-  font-size:42px; line-height:1;
-  filter:drop-shadow(0 3px 3px #9b254e60);
-  transition:opacity .3s, transform .4s;
+  font-size:38px;
+  z-index:4;
+  transition:opacity .25s;
+  filter:drop-shadow(0 3px 3px #8c385e55);
 }
-.open .flap{transform:rotateX(180deg);z-index:1}
-.open .seal{
-  opacity:0; transform:translate(-50%,-50%) scale(.4);
+.peek{
+  position:absolute;
+  width:80%;
+  height:85%;
+  left:10%;
+  bottom:8%;
+  border-radius:4px;
+  background:#fffdf6;
+  z-index:1;
+  transition:transform .7s;
 }
-.bouquet{
-  position:absolute; bottom:105px; left:3%;
-  width:94%; z-index:2; opacity:0;
-  transform:translateY(120px) scale(.65);
-  transform-origin:bottom center;
-  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),
-             opacity .7s;
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.envelope.open .peek{transform:translateY(-65%)}
+.hint{
+  color:#74415a;
+  font-size:16px;
+  animation:float 2s ease-in-out infinite;
 }
-.open .bouquet{
-  opacity:1; transform:translateY(0) scale(1);
-  transition-delay:.3s;
+@keyframes float{
+  50%{transform:translateY(-5px)}
 }
-.bloom{
-  transform:scale(0);
-  transform-box:fill-box; transform-origin:center;
+
+/* الورق */
+.paper{
+  position:relative;
+  background:linear-gradient(135deg,#fffef8,#fff8eb);
+  border:1px solid #fff8ed;
+  border-radius:9px;
+  padding:40px 26px 28px;
+  box-shadow:0 16px 35px #69324735,0 4px 0 #e9d8d6;
+  cursor:pointer;
+  overflow:hidden;
+  outline-offset:5px;
 }
-.open .bloom{
-  animation:grow .85s var(--delay) both;
+.paper::before{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  border:1px solid #d9b8b76b;
+  border-radius:5px;
+  pointer-events:none;
 }
-@keyframes grow{
-  0%{transform:scale(0) rotate(-30deg)}
-  70%{transform:scale(1.12) rotate(5deg)}
-  100%{transform:scale(1) rotate(0)}
+.paper.enter{
+  animation:appear .65s cubic-bezier(.2,.7,.2,1) both;
 }
-.fly{
-  position:absolute; pointer-events:none; z-index:6;
-  left:50%; bottom:100px; opacity:0;
-  font-size:var(--size);
+@keyframes appear{
+  from{opacity:0;transform:translateY(40px) scale(.94) rotate(-2deg)}
+  to{opacity:1;transform:translateY(0) scale(1) rotate(0)}
 }
-.open .fly{
-  animation:fly 2.4s var(--delay) ease-out both;
+.paper h1{
+  font-size:clamp(25px,6vw,36px);
+  color:#a64462;
+  line-height:1.7;
+  margin:25px 0 10px;
 }
-@keyframes fly{
-  0%{opacity:0;transform:translate(0,0) scale(.3)}
-  15%{opacity:1}
-  65%{opacity:1}
-  100%{
-    opacity:0;
-    transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.2);
-  }
+.paper p{
+  font-size:clamp(17px,4.5vw,22px);
+  line-height:2.05;
+  margin:14px 0;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
 }
-.message{
-  color:#b51d4b; opacity:0; transform:translateY(12px);
-  transition:opacity .8s,transform .8s;
+.heart{
+  display:block;
+  font-size:42px;
+  color:#dc3159;
+  margin:8px 0;
+  filter:drop-shadow(0 3px 4px #d85b7440);
 }
-.open .message{opacity:1;transform:translateY(0);transition-delay:1s}
-.message h2{font-size:36px;margin:5px 0 10px}
-.message p{font-size:23px;margin:0 0 20px}
-button{
-  border:0; border-radius:30px; padding:12px 27px;
-  background:#c92e60; color:white; font-size:17px;
-  cursor:pointer; box-shadow:0 5px 14px #c92e6040;
+.signature{
+  font-size:22px;
+  color:#9d4a65;
+  margin:8px 0;
 }
-button:focus-visible{outline:3px solid #86203e;outline-offset:4px}
+.next{
+  margin-top:22px;
+  font-size:13px;
+  color:#a06679;
+}
+.progress{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:20px 0 4px;
+}
+.dot{
+  width:9px;
+  height:9px;
+  background:#fff7;
+  border-radius:50%;
+}
+.dot.active{background:#a34565}
+.restart{
+  margin-top:18px;
+  border:1px solid #a65b73;
+  padding:10px 20px;
+  border-radius:24px;
+  background:#fff4f7;
+  color:#82425a;
+  font:inherit;
+  cursor:pointer;
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-delay:0s!important;
-    transition-duration:.01ms!important;
-    transition-delay:0s!important;
+    animation:none!important;
+    transition:none!important;
   }
 }
 </style>
 </head>
-<body>
 
-<main class="card" id="card">
-  <h1>♥
+<body>
+<main class="scene">
+
+  <section id="cover">
+    <button class="envelope" id="envelope" aria-label="افتح الظرف">
+      <span class="peek"></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal">❤️</span>
+    </button>
+    <div class="hint">اضغطي على الظرف لفتحه ♡</div>
+  </section>
+
+  <section id="reader" hidden>
+    <article class="paper" id="paper"
+      role="button" tabindex="0" aria-label="الورقة التالية">
+    </article>
+    <div class="progress" id="progress"></div>
+    <button class="restart" id="restart" hidden>
+      إعادة قراءة الرسالة ↻
+    </button>
+  </section>
+
+</main>
+
+<script>
+const pages = [
+  {
+    title:"رسالة من فهد لحبيبته",
+    heart:true
+  },
+  {
+    text:"وعد حبيبتي في كم كلمة ابي اقولها لك وعودتي تدرين أحيانا اجلس افكر قد ايش حياتي تغيرت من يوم ما دخلتيها وقد ايش صرتي بالنسبة لي مو بس حبيبة لا صرتي كل دنيتي وجودك بحياتي نعمة احمد ربي عليها كل يوم وكلامك ووجودك معي هم الي يهونون علي كل تعب الدنيا"
+  },
+  {
+    text:"أنا احبك واعشقك وابغاك تكونين معي بكل لحظة وبكل خطوة وكل شي اسويه بحياتي واخاف عليك من كل شي اخاف عليك من نسمة الهوا ومن اي شي ممكن يضيق خاطرك انتبهي لحالك زين لان راحتك وسعادتك هي راحتي وسعادتي"
+  },
+  {
+    text:"حبيبتي انا مقدر لك كل شي تسوينه عشاني واحبه ترا حتى لو تشوفينه بسيط ترا عندي اهم شي لانه جاي من اهم شخص بحياتي واتمنى انك طول عمرك مرتاحة ومستانسة لان هالشي ينعكس علي ومن اليوم ورايح حبيبتي مابزعلك ولا اسمح يجي شي يزعلك او يضايق مني واعهد على نفسي اني بخليك مستانسة طول عمرك ومرتاحه وتعيشين مو بس ملكة اكثر من هالشي بكثيير وكل شي تطلبينه وتقولينه لك عيوني مو بس هو طلباتك اوامر ياحياتي انتي تدللي وامري وسوي الي تبينه عسى ماعاش الي يمنعك بوجودي"
+  },
+  {
+    title:"احبك حبيبتي",
+    signature:"من حبيبك فهد",
+    heart:true
+  }
+];
+
+const cover = document.getElementById("cover");
+const envelope = document.getElementById("envelope");
+const reader = document.getElementById("reader");
+const paper = document.getElementById("paper");
+const progress = document.getElementById("progress");
+const restart = document.getElementById("restart");
+
+let index = 0;
+let opening = false;
+
+function addText(tag, text, className){
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if(className) el.className = className;
+  paper.appendChild(el);
+}
+
+function showPage(){
+  const page = pages[index];
+  paper.replaceChildren();
+  paper.classList.remove("enter");
+  void paper.offsetWidth;
+
+  if(page.title) addText("h1",page.title);
+  if(page.text) addText("p",page.text);
+  if(page.signature){
+    addText("div",page.signature,"signature");
+  }
+  if(page.heart) addText("span","❤️","heart");
+
+  if(index < pages.length-1){
+    addText("div","اضغطي لفتح الورقة التالية ←","next");
+    paper.setAttribute("role","button");
+    paper.setAttribute("tabindex","0");
+    paper.setAttribute("aria-label","الورقة التالية");
+    paper.style.cursor = "pointer";
+  }else{
+    paper.setAttribute("role","article");
+    paper.removeAttribute("tabindex");
+    paper.removeAttribute("aria-label");
+    paper.style.cursor = "default";
+  }
+
+  paper.classList.add("enter");
+  progress.replaceChildren();
+
+  pages.forEach((_,i)=>{
+    const dot = document.createElement("span");
+    dot.className = "dot" + (i===index ? " active" : "");
+    progress.appendChild(dot);
+  });
+
+  progress.setAttribute("aria-label",
+    `الورقة ${index+1} من ${pages.length}`);
+
+  restart.hidden = index !== pages.length-1;
+}
+
+envelope.addEventListener("click",()=>{
+  if(opening) return;
+  opening = true;
+  envelope.classList.add("open");
+
+  setTimeout(()=>{
+    cover.hidden = true;
+    reader.hidden = false;
+    index = 0;
+    showPage();
+    paper.focus({preventScroll:true});
+  },750);
+});
+
+function nextPage(){
+  if(index >= pages.length-1) return;
+  index++;
+  showPage();
+  if(index < pages.length-1){
+    paper.focus({preventScroll:true});
+  }else{
+    restart.focus({preventScroll:true});
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+paper.addEventListener("click",nextPage);
+paper.addEventListener("keydown",e=>{
+  if(e.key==="Enter" || e.key===" "){
+    e.preventDefault();
+    nextPage();
+  }
+});
+
+restart.addEventListener("click",()=>{
+  index = 0;
+  opening = false;
+  reader.hidden = true;
+  cover.hidden = false;
+  envelope.classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  envelope.focus({preventScroll:true});
+});
+</script>
+</body>
+</html>
+```
